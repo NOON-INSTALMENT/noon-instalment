@@ -1,0 +1,23 @@
+NOON INSTALMENT - IMAGE GUIDE
+
+Open index.html in VS Code. All replaceable images are inside the images folder.
+
+Files:
+- hero-products.svg       Main hero poster image
+- whatsapp-icon.svg      Round WhatsApp icon used beside both chat buttons
+- offer-smartphones.svg  First offer slider image
+- offer-laptops.svg      Second offer slider image
+- offer-jewellery.svg    Third offer slider image
+- product-smartphones.svg
+- product-laptops.svg
+- product-jewellery.svg
+- product-accessories.svg
+
+To replace an image: copy your own image into this images folder and update its path/name in ADMIN_SETTINGS in index.html.
+Keep the same filename if you want to replace without editing code.
+
+WhatsApp number is controlled in one place in ADMIN_SETTINGS:
+whatsappNumber: "966500000000"
+Use international format with digits only, no +, spaces or dashes.
+
+Run: VS Code > File > Open Folder > select Noon-Instalment > open index.html > Live Server.
