@@ -1,512 +1,481 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffdf00">
-
-<title>NOON INSTALMENT | Shop on Instalments</title>
-<meta name="description" content="Shop Smartphones, Laptops, Jewellery and Accessories with Noon Instalment. Explore our latest products, special offers and instalment deals.">
-
-<!-- SOCIAL MEDIA LINK PREVIEW -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NOON INSTALMENT">
-<meta property="og:title" content="NOON INSTALMENT | Shop on Instalments">
-<meta property="og:description" content="Explore Smartphones, Laptops, Jewellery and Accessories. Discover amazing instalment products and offers.">
-<meta property="og:url" content="https://noon-instalment.vercel.app/">
-<meta property="og:image" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">
-<meta property="og:image:secure_url" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Noon Instalment - Smartphones, Laptops, Jewellery and Accessories">
-<meta property="og:locale" content="en_US">
-
-<!-- TWITTER / X PREVIEW -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NOON INSTALMENT | Shop on Instalments">
-<meta name="twitter:description" content="Explore Smartphones, Laptops, Jewellery and Accessories. Discover amazing instalment products and offers.">
-<meta name="twitter:image" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">
-
-<style>
-:root{--yellow:#ffdf00;--ink:#101010;--green:#079b35;--purple:#42106c}
-*{box-sizing:border-box}
-body{margin:0;background:#f2f2f2;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.page{width:min(100%,480px);margin:auto;background:#fff;min-height:100svh;overflow:hidden;box-shadow:0 0 30px #0001}
-.top{background:linear-gradient(135deg,#ffed00,#ffd000);padding:10px 16px 7px}
-.topbar{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:7px;font-weight:1000;line-height:.85}
-.brand-mark{width:35px;height:35px;border:8px solid #111;border-right-color:transparent;border-radius:50%;transform:rotate(-35deg)}
-.brand-name{font-size:25px;letter-spacing:1px}
-.brand-sub{display:inline-block;background:#111;color:var(--yellow);font-size:9px;letter-spacing:2.5px;padding:4px 7px;margin-top:3px;border-radius:3px}
-.menu{width:38px;height:36px;border:0;border-radius:10px;background:#fff9;display:grid;place-content:center;gap:4px}
-.menu i{width:21px;height:3px;background:#111;border-radius:3px}
-.hero{background:radial-gradient(ellipse at 50% 40%,#fffbd1,#ffe72e 56%,#ffda00);text-align:center;padding:9px 13px 10px;cursor:pointer}
-.hero h1{font-size:clamp(28px,7.5vw,37px);line-height:.98;letter-spacing:-1.3px;margin:0 0 6px;font-weight:1000}
-.hero h1 span{display:inline-block;background:#ffdf00;border:2px solid white;border-radius:18px;padding:4px 10px;box-shadow:0 4px 0 #e6b900}
-.hero p{font-size:13px;font-weight:700;line-height:1.2;margin:7px auto 8px;max-width:330px}
-.hero-art{height:145px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-art:before{content:"";position:absolute;bottom:7px;left:8%;right:8%;height:25px;border-radius:50%;background:linear-gradient(#fff67b,#eab900);box-shadow:0 6px 0 #d6a600}
-.hero-art img{position:relative;z-index:1;max-width:90%;height:145px;object-fit:contain;filter:drop-shadow(0 5px 5px #0002)}
-.hero-art .fallback{font-size:72px;z-index:1;letter-spacing:3px}
-
-.whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;padding:9px 12px;background:linear-gradient(#13d451,#008b2d);color:#fff;border:3px solid #fff;border-radius:40px;font-size:clamp(18px,4.8vw,23px);font-weight:1000;text-decoration:none;box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540;text-transform:uppercase;position:relative;z-index:2;animation:whatsappPulse 1s ease-in-out infinite;transform-origin:center;will-change:transform}
-@keyframes whatsappPulse{
-0%{transform:scale(1);box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540}
-50%{transform:scale(1.06);box-shadow:0 7px 0 #087b2b,0 12px 24px #008a3570}
-100%{transform:scale(1);box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540}
-}
-.whatsapp:active{animation:none;transform:scale(.94)}
-.hero .whatsapp{max-width:315px;margin:5px auto 0}
-.wa-icon{width:32px;height:32px;border:2.5px solid white;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none}
-.arrow{font-size:23px}
-
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px;background:#fff}
-.benefit{background:#fff9dd;border:1px solid #ffe28b;border-radius:13px;padding:6px 3px;text-align:center;font-size:10px;font-weight:800;line-height:1.1}
-.benefit b{display:block;font-size:20px;margin-bottom:2px}
-
-.slider-wrap{padding:7px 12px 0;background:#fff}
-.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;scroll-behavior:smooth}
-.slider::-webkit-scrollbar{display:none}
-.slide{min-width:100%;height:145px;border-radius:19px;scroll-snap-align:center;overflow:hidden;position:relative;display:flex;align-items:center;padding:13px;color:white;text-decoration:none;background:radial-gradient(circle at 78% 50%,#b343ba,#531078 58%,#260742)}
-.slide:nth-child(2){background:linear-gradient(120deg,#efb900,#ffdf00 45%,#ff8a00);color:#171717}
-.slide:nth-child(3){background:linear-gradient(120deg,#14214d,#3654ad,#8736bd)}
-.slide-copy{position:relative;z-index:2;width:58%}
-.tag{display:inline-block;background:#f33b30;color:white;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:1000;margin-bottom:6px}
-.slide h2{font-size:21px;line-height:1.02;margin:0 0 7px;font-weight:1000}
-.slide small{display:inline-block;background:#ffe000;color:#111;padding:5px 9px;border-radius:16px;font-size:10px;font-weight:900}
-.slide-art{position:absolute;right:5px;bottom:0;width:43%;height:94%;display:grid;place-items:center}
-.slide-art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px #0005)}
-.slide-art .fallback{font-size:67px}
-.dots{display:flex;justify-content:center;gap:8px;padding:7px}
-.dot{width:8px;height:8px;border-radius:50%;background:#ccc;border:0;padding:0;cursor:pointer}
-.dot.active{background:#ffd900;transform:scale(1.25)}
-
-.mid-cta{padding:2px 13px 10px;background:#fff}
-.mid-cta .whatsapp{min-height:65px;font-size:clamp(19px,5vw,24px);box-shadow:0 6px 0 #087b2b,0 8px 15px #008a3540}
-.section{padding:0 13px 13px;background:#fff}
-.section-title{font-size:22px;font-weight:1000;margin:0 0 8px;display:flex;align-items:center;gap:8px}
-.section-title:before{content:"";width:7px;height:25px;background:#ffdc00;border-radius:8px}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product{height:94px;border-radius:15px;background:linear-gradient(145deg,#fffef7,#fff0a6);border:1px solid #f2e4a8;box-shadow:0 3px 8px #0000000b;padding:9px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:#111}
-.product strong{font-size:15px;line-height:1.05;max-width:65%;position:relative;z-index:2}
-.product small{font-size:10px;font-weight:700;position:relative;z-index:2;margin-top:3px;max-width:65%}
-.product .product-img{position:absolute;right:3px;bottom:3px;width:46%;height:88%;display:grid;place-items:center}
-.product img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #0002)}
-.product .fallback{font-size:43px}
-.product:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffdc00}
-.footer-note{text-align:center;padding:4px;color:#777;font-size:9px;background:#fff}
-
-@media(max-width:360px){
-.hero-art{height:125px}
-.hero-art img{height:125px}
-.slide{height:132px}
-.slide h2{font-size:19px}
-.product{height:86px}
-.product strong{font-size:14px}
-}
-@media (min-width:320px) and (max-height:950px){
-.top{padding:6px 13px 5px}
-.brand-mark{width:29px;height:29px;border-width:7px}
-.brand-name{font-size:22px}
-.brand-sub{font-size:8px;padding:3px 6px}
-.hero{padding:6px 11px 7px}
-.hero h1{font-size:clamp(25px,6.7vw,32px);margin-bottom:4px}
-.hero h1 span{padding:3px 8px}
-.hero p{font-size:12px;margin:5px auto 4px}
-.hero-art{height:clamp(64px,10vh,92px)}
-.hero-art img{height:100%;max-height:92px}
-.whatsapp{min-height:49px;padding:6px 9px;font-size:clamp(16px,4.4vw,21px);gap:8px}
-.hero .whatsapp{max-width:290px;margin:4px auto 0}
-.wa-icon{width:34px;height:34px;border:0;background:#fff;border-radius:50%;display:grid;place-items:center;padding:4px}
-.wa-icon img,.wa-icon svg{width:100%;height:100%;display:block}
-.benefits{padding:5px 10px;gap:5px}
-.benefit{padding:4px 2px;font-size:9px}
-.benefit b{font-size:17px;margin-bottom:1px}
-.slider-wrap{padding:5px 10px 0}
-.slide{height:clamp(82px,12vh,105px);padding:10px}
-.slide h2{font-size:clamp(17px,4.7vw,20px);margin-bottom:5px}
-.tag{font-size:9px;margin-bottom:4px}
-.slide small{font-size:9px;padding:4px 7px}
-.dots{padding:5px;gap:6px}
-.dot{width:7px;height:7px}
-.mid-cta{padding:2px 11px 7px}
-.mid-cta .whatsapp{min-height:54px;font-size:clamp(16px,4.5vw,21px)}
-.section{padding:0 11px 7px}
-.section-title{font-size:19px;margin-bottom:5px;gap:6px}
-.section-title:before{height:20px;width:6px}
-.products{gap:6px}
-.product{height:clamp(56px,7.5vh,68px);padding:6px 8px;border-radius:12px}
-.product strong{font-size:13px}
-.product small{font-size:9px;margin-top:2px}
-.product .fallback{font-size:34px}
-.footer-note{display:none}
-}
-@media(max-height:700px){
-.hero-art{height:75px}
-.hero-art img{max-height:75px}
-.benefits{padding:3px 9px}
-.slide{height:88px}
-.mid-cta .whatsapp{min-height:47px}
-.product{height:58px}
-.section-title{font-size:17px}
-.top{padding-top:4px;padding-bottom:3px}
-}
-@media(prefers-reduced-motion:reduce){
-.whatsapp{animation:none}
-.slider{scroll-behavior:auto}
-}
-</style>
-</head>
-
-<body>
-<main class="page">
-
-<header class="top">
-<div class="topbar">
-<div class="brand" aria-label="Noon Instalment">
-<span class="brand-mark"></span>
-<span>
-<span class="brand-name">NOON</span><br>
-<span class="brand-sub">INSTALMENT</span>
-</span>
-</div>
-<button class="menu" type="button" aria-label="Open WhatsApp">
-<i></i><i></i><i></i>
-</button>
-</div>
-</header>
-
-<section class="hero" id="mainPoster">
-<h1>Shop Now.<br><span>Pay in Instalments.</span></h1>
-<p>Get your favourite products today and pay easily in flexible instalments.</p>
-<div class="hero-art" id="heroArt"></div>
-<a class="whatsapp" href="#" data-wa>
-<span class="wa-icon">◔</span>
-<span>CHAT NOW</span>
-<span class="arrow">➜</span>
-</a>
-</section>
-
-<section class="benefits">
-<div class="benefit"><b>▣</b>Easy<br>Instalments</div>
-<div class="benefit"><b>％</b>Special<br>Offers</div>
-<div class="benefit"><b>✓</b>Secure<br>&amp; Trusted</div>
-</section>
-
-<section class="slider-wrap">
-<div class="slider" id="offerSlider"></div>
-<div class="dots" id="sliderDots"></div>
-</section>
-
-<section class="mid-cta">
-<a class="whatsapp" href="#" data-wa>
-<span class="wa-icon">◔</span>
-<span>CHAT ON WHATSAPP NOW</span>
-<span class="arrow">➜</span>
-</a>
-</section>
-
-<section class="section">
-<h2 class="section-title">Explore Products</h2>
-<div class="products" id="productsGrid"></div>
-</section>
-
-<footer class="footer-note">Noon Instalment · Contact us on WhatsApp</footer>
-</main>
-
-<script>
-/* ================= ADMIN SETTINGS =================
-   WhatsApp ka link aur images sirf isi section se update karein.
-   WhatsApp link mein koi message nahi bheja jayega.
-==================================================== */
-
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">  
+<meta name="theme-color" content="#ffdf00">  <title>NOON INSTALMENT | Shop on Instalments</title>  
+<meta name="description" content="Shop Smartphones, Laptops, Jewellery and Accessories with Noon Instalment. Explore our latest products, special offers and instalment deals.">  <!-- SOCIAL MEDIA LINK PREVIEW -->  <meta property="og:type" content="website">  
+<meta property="og:site_name" content="NOON INSTALMENT">  
+<meta property="og:title" content="NOON INSTALMENT | Shop on Instalments">  
+<meta property="og:description" content="Explore Smartphones, Laptops, Jewellery and Accessories. Discover amazing instalment products and offers.">  
+<meta property="og:url" content="https://noon-instalment.vercel.app/">  
+<meta property="og:image" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">  
+<meta property="og:image:secure_url" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">  
+<meta property="og:image:type" content="image/png">  
+<meta property="og:image:width" content="1200">  
+<meta property="og:image:height" content="630">  
+<meta property="og:image:alt" content="Noon Instalment - Smartphones, Laptops, Jewellery and Accessories">  
+<meta property="og:locale" content="en_US">  <!-- TWITTER / X PREVIEW -->  <meta name="twitter:card" content="summary_large_image">  
+<meta name="twitter:title" content="NOON INSTALMENT | Shop on Instalments">  
+<meta name="twitter:description" content="Explore Smartphones, Laptops, Jewellery and Accessories. Discover amazing instalment products and offers.">  
+<meta name="twitter:image" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">  <style>  
+:root{--yellow:#ffdf00;--ink:#101010;--green:#079b35;--purple:#42106c}  
+*{box-sizing:border-box}  
+body{margin:0;background:#f2f2f2;color:var(--ink);font-family:Arial,Helvetica,sans-serif}  
+.page{width:min(100%,480px);margin:auto;background:#fff;min-height:100svh;overflow:hidden;box-shadow:0 0 30px #0001}  
+.top{background:linear-gradient(135deg,#ffed00,#ffd000);padding:10px 16px 7px}  
+.topbar{display:flex;align-items:center;justify-content:space-between}  
+.brand{display:flex;align-items:center;gap:7px;font-weight:1000;line-height:.85}  
+.brand-mark{width:35px;height:35px;border:8px solid #111;border-right-color:transparent;border-radius:50%;transform:rotate(-35deg)}  
+.brand-name{font-size:25px;letter-spacing:1px}  
+.brand-sub{display:inline-block;background:#111;color:var(--yellow);font-size:9px;letter-spacing:2.5px;padding:4px 7px;margin-top:3px;border-radius:3px}  
+.menu{width:38px;height:36px;border:0;border-radius:10px;background:#fff9;display:grid;place-content:center;gap:4px}  
+.menu i{width:21px;height:3px;background:#111;border-radius:3px}  
+.hero{background:radial-gradient(ellipse at 50% 40%,#fffbd1,#ffe72e 56%,#ffda00);text-align:center;padding:9px 13px 10px;cursor:pointer}  
+.hero h1{font-size:clamp(28px,7.5vw,37px);line-height:.98;letter-spacing:-1.3px;margin:0 0 6px;font-weight:1000}  
+.hero h1 span{display:inline-block;background:#ffdf00;border:2px solid white;border-radius:18px;padding:4px 10px;box-shadow:0 4px 0 #e6b900}  
+.hero p{font-size:13px;font-weight:700;line-height:1.2;margin:7px auto 8px;max-width:330px}  
+.hero-art{height:145px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}  
+.hero-art:before{content:"";position:absolute;bottom:7px;left:8%;right:8%;height:25px;border-radius:50%;background:linear-gradient(#fff67b,#eab900);box-shadow:0 6px 0 #d6a600}  
+.hero-art img{position:relative;z-index:1;max-width:90%;height:145px;object-fit:contain;filter:drop-shadow(0 5px 5px #0002)}  
+.hero-art .fallback{font-size:72px;z-index:1;letter-spacing:3px}  
+  
+.whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;padding:9px 12px;background:linear-gradient(#13d451,#008b2d);color:#fff;border:3px solid #fff;border-radius:40px;font-size:clamp(18px,4.8vw,23px);font-weight:1000;text-decoration:none;box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540;text-transform:uppercase;position:relative;z-index:2;animation:whatsappPulse 1s ease-in-out infinite;transform-origin:center;will-change:transform}  
+@keyframes whatsappPulse{  
+0%{transform:scale(1);box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540}  
+50%{transform:scale(1.06);box-shadow:0 7px 0 #087b2b,0 12px 24px #008a3570}  
+100%{transform:scale(1);box-shadow:0 5px 0 #087b2b,0 8px 14px #008a3540}  
+}  
+.whatsapp:active{animation:none;transform:scale(.94)}  
+.hero .whatsapp{max-width:315px;margin:5px auto 0}  
+.wa-icon{width:32px;height:32px;border:2.5px solid white;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none}  
+.arrow{font-size:23px}  
+  
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px;background:#fff}  
+.benefit{background:#fff9dd;border:1px solid #ffe28b;border-radius:13px;padding:6px 3px;text-align:center;font-size:10px;font-weight:800;line-height:1.1}  
+.benefit b{display:block;font-size:20px;margin-bottom:2px}  
+  
+.slider-wrap{padding:7px 12px 0;background:#fff}  
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;scroll-behavior:smooth}  
+.slider::-webkit-scrollbar{display:none}  
+.slide{min-width:100%;height:145px;border-radius:19px;scroll-snap-align:center;overflow:hidden;position:relative;display:flex;align-items:center;padding:13px;color:white;text-decoration:none;background:radial-gradient(circle at 78% 50%,#b343ba,#531078 58%,#260742)}  
+.slide:nth-child(2){background:linear-gradient(120deg,#efb900,#ffdf00 45%,#ff8a00);color:#171717}  
+.slide:nth-child(3){background:linear-gradient(120deg,#14214d,#3654ad,#8736bd)}  
+.slide-copy{position:relative;z-index:2;width:58%}  
+.tag{display:inline-block;background:#f33b30;color:white;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:1000;margin-bottom:6px}  
+.slide h2{font-size:21px;line-height:1.02;margin:0 0 7px;font-weight:1000}  
+.slide small{display:inline-block;background:#ffe000;color:#111;padding:5px 9px;border-radius:16px;font-size:10px;font-weight:900}  
+.slide-art{position:absolute;right:5px;bottom:0;width:43%;height:94%;display:grid;place-items:center}  
+.slide-art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px #0005)}  
+.slide-art .fallback{font-size:67px}  
+.dots{display:flex;justify-content:center;gap:8px;padding:7px}  
+.dot{width:8px;height:8px;border-radius:50%;background:#ccc;border:0;padding:0;cursor:pointer}  
+.dot.active{background:#ffd900;transform:scale(1.25)}  
+  
+.mid-cta{padding:2px 13px 10px;background:#fff}  
+.mid-cta .whatsapp{min-height:65px;font-size:clamp(19px,5vw,24px);box-shadow:0 6px 0 #087b2b,0 8px 15px #008a3540}  
+.section{padding:0 13px 13px;background:#fff}  
+.section-title{font-size:22px;font-weight:1000;margin:0 0 8px;display:flex;align-items:center;gap:8px}  
+.section-title:before{content:"";width:7px;height:25px;background:#ffdc00;border-radius:8px}  
+.products{display:grid;grid-template-columns:1fr 1fr;gap:8px}  
+.product{height:94px;border-radius:15px;background:linear-gradient(145deg,#fffef7,#fff0a6);border:1px solid #f2e4a8;box-shadow:0 3px 8px #0000000b;padding:9px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:#111}  
+.product strong{font-size:15px;line-height:1.05;max-width:65%;position:relative;z-index:2}  
+.product small{font-size:10px;font-weight:700;position:relative;z-index:2;margin-top:3px;max-width:65%}  
+.product .product-img{position:absolute;right:3px;bottom:3px;width:46%;height:88%;display:grid;place-items:center}  
+.product img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #0002)}  
+.product .fallback{font-size:43px}  
+.product:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffdc00}  
+.footer-note{text-align:center;padding:4px;color:#777;font-size:9px;background:#fff}  
+  
+@media(max-width:360px){  
+.hero-art{height:125px}  
+.hero-art img{height:125px}  
+.slide{height:132px}  
+.slide h2{font-size:19px}  
+.product{height:86px}  
+.product strong{font-size:14px}  
+}  
+@media (min-width:320px) and (max-height:950px){  
+.top{padding:6px 13px 5px}  
+.brand-mark{width:29px;height:29px;border-width:7px}  
+.brand-name{font-size:22px}  
+.brand-sub{font-size:8px;padding:3px 6px}  
+.hero{padding:6px 11px 7px}  
+.hero h1{font-size:clamp(25px,6.7vw,32px);margin-bottom:4px}  
+.hero h1 span{padding:3px 8px}  
+.hero p{font-size:12px;margin:5px auto 4px}  
+.hero-art{height:clamp(64px,10vh,92px)}  
+.hero-art img{height:100%;max-height:92px}  
+.whatsapp{min-height:49px;padding:6px 9px;font-size:clamp(16px,4.4vw,21px);gap:8px}  
+.hero .whatsapp{max-width:290px;margin:4px auto 0}  
+.wa-icon{width:34px;height:34px;border:0;background:#fff;border-radius:50%;display:grid;place-items:center;padding:4px}  
+.wa-icon img,.wa-icon svg{width:100%;height:100%;display:block}  
+.benefits{padding:5px 10px;gap:5px}  
+.benefit{padding:4px 2px;font-size:9px}  
+.benefit b{font-size:17px;margin-bottom:1px}  
+.slider-wrap{padding:5px 10px 0}  
+.slide{height:clamp(82px,12vh,105px);padding:10px}  
+.slide h2{font-size:clamp(17px,4.7vw,20px);margin-bottom:5px}  
+.tag{font-size:9px;margin-bottom:4px}  
+.slide small{font-size:9px;padding:4px 7px}  
+.dots{padding:5px;gap:6px}  
+.dot{width:7px;height:7px}  
+.mid-cta{padding:2px 11px 7px}  
+.mid-cta .whatsapp{min-height:54px;font-size:clamp(16px,4.5vw,21px)}  
+.section{padding:0 11px 7px}  
+.section-title{font-size:19px;margin-bottom:5px;gap:6px}  
+.section-title:before{height:20px;width:6px}  
+.products{gap:6px}  
+.product{height:clamp(56px,7.5vh,68px);padding:6px 8px;border-radius:12px}  
+.product strong{font-size:13px}  
+.product small{font-size:9px;margin-top:2px}  
+.product .fallback{font-size:34px}  
+.footer-note{display:none}  
+}  
+@media(max-height:700px){  
+.hero-art{height:75px}  
+.hero-art img{max-height:75px}  
+.benefits{padding:3px 9px}  
+.slide{height:88px}  
+.mid-cta .whatsapp{min-height:47px}  
+.product{height:58px}  
+.section-title{font-size:17px}  
+.top{padding-top:4px;padding-bottom:3px}  
+}  
+@media(prefers-reduced-motion:reduce){  
+.whatsapp{animation:none}  
+.slider{scroll-behavior:auto}  
+}  
+</style>  </head>  <body>  
+<main class="page">  <header class="top">  
+<div class="topbar">  
+<div class="brand" aria-label="Noon Instalment">  
+<span class="brand-mark"></span>  
+<span>  
+<span class="brand-name">NOON</span><br>  
+<span class="brand-sub">INSTALMENT</span>  
+</span>  
+</div>  
+<button class="menu" type="button" aria-label="Open WhatsApp">  
+<i></i><i></i><i></i>  
+</button>  
+</div>  
+</header>  <section class="hero" id="mainPoster">  
+<h1>Shop Now.<br><span>Pay in Instalments.</span></h1>  
+<p>Get your favourite products today and pay easily in flexible instalments.</p>  
+<div class="hero-art" id="heroArt"></div>  
+<a class="whatsapp" href="#" data-wa>  
+<span class="wa-icon">◔</span>  
+<span>CHAT NOW</span>  
+<span class="arrow">➜</span>  
+</a>  
+</section>  <section class="benefits">  
+<div class="benefit"><b>▣</b>Easy<br>Instalments</div>  
+<div class="benefit"><b>％</b>Special<br>Offers</div>  
+<div class="benefit"><b>✓</b>Secure<br>&amp; Trusted</div>  
+</section>  <section class="slider-wrap">  
+<div class="slider" id="offerSlider"></div>  
+<div class="dots" id="sliderDots"></div>  
+</section>  <section class="mid-cta">  
+<a class="whatsapp" href="#" data-wa>  
+<span class="wa-icon">◔</span>  
+<span>CHAT ON WHATSAPP NOW</span>  
+<span class="arrow">➜</span>  
+</a>  
+</section>  <section class="section">  
+<h2 class="section-title">Explore Products</h2>  
+<div class="products" id="productsGrid"></div>  
+</section>  <footer class="footer-note">Noon Instalment · Contact us on WhatsApp</footer>  
+</main>  <script>  
+/* ================= ADMIN SETTINGS =================  
+   WhatsApp number aur tamam images sirf isi section se update karein.  
+   Number international format mein digits only.  
+==================================================== */  
+  
 const ADMIN_SETTINGS = {
-  whatsappLink: "https://wa.me/966582933054",
-
-  whatsappIconImage: "images/whatsapp-icon.svg",
-  heroImage: "images/hero-products.png",
-
-  offers: [
-    {
-      tag:"SPECIAL OFFER",
-      title:"Smartphones on Instalment",
-      subtitle:"Latest Models",
-      image:"images/offer-smartphones.png",
-      fallback:"📱",
-      color:"purple"
-    },
-    {
-      tag:"HOT DEAL",
-      title:"Laptops Made Easier",
-      subtitle:"Explore Offers",
-      image:"images/offer-laptops.png",
-      fallback:"💻",
-      color:"yellow"
-    },
-    {
-      tag:"JEWELLERY OFFER",
-      title:"Jewellery on Instalment",
-      subtitle:"Explore Collection",
-      image:"images/offer-jewellery.png",
-      fallback:"💎",
-      color:"blue"
-    }
-  ],
-
-  products: [
-    {
-      name:"Smartphones",
-      subtitle:"Latest Models",
-      image:"images/product-smartphones.svg",
-      fallback:"📱"
-    },
-    {
-      name:"Laptops",
-      subtitle:"Top Brands",
-      image:"images/product-laptops.svg",
-      fallback:"💻"
-    },
-    {
-      name:"Jewellery",
-      subtitle:"Elegant Collection",
-      image:"images/product-jewellery.svg",
-      fallback:"💎"
-    },
-    {
-      name:"Accessories",
-      subtitle:"Headphones, Watches & More",
-      image:"images/product-accessories.svg",
-      fallback:"🎧"
-    }
-  ]
-};
-
-/* WHATSAPP URL - MESSAGE PARAMETER REMOVED */
-function whatsappUrl(){
-  return ADMIN_SETTINGS.whatsappLink;
-}
-
-function imageOrFallback(src, fallback, cls){
-  return src
-    ? `<img class="${cls||''}" src="${src}" alt="" loading="lazy">`
-    : `<span class="fallback">${fallback||"✨"}</span>`;
-}
-
-function whatsappIconHTML(){
-  if(ADMIN_SETTINGS.whatsappIconImage){
-    return `<img src="${ADMIN_SETTINGS.whatsappIconImage}" alt="WhatsApp">`;
-  }
-
-  return `<svg viewBox="0 0 32 32" role="img" aria-label="WhatsApp">
-  <path fill="#20c65a" d="M16 2.2A13.5 13.5 0 0 0 4.4 22.6L2.7 29l6.6-1.7A13.5 13.5 0 1 0 16 2.2Z"/>
-  <path fill="#fff" d="M16 4.5a11.2 11.2 0 0 0-9.6 17l.3.5-1 3.7 3.8-1 .5.3A11.2 11.2 0 1 0 16 4.5Zm6.2 16.1c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2-.8-3.5-1.5-5.8-5.1-6-5.3-.2-.2-1.4-1.8-1.4-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.6.7c-.2.2-.4.4-.2.8.2.4.9 1.5 1.9 2.4 1.3 1.2 2.4 1.6 2.8 1.8.4.2.6.2.8-.1l1.1-1.3c.3-.4.5-.3.9-.2l2.2 1.1c.4.2.6.3.7.5.1.2.1.9-.2 1.7Z"/>
-  </svg>`;
-}
-
-function bindWhatsApp(){
-  document.querySelectorAll('[data-wa]').forEach(a=>{
-    a.href=whatsappUrl();
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-
-    const icon=a.querySelector('.wa-icon');
-    if(icon) icon.innerHTML=whatsappIconHTML();
-  });
-}
-
-function renderHero(){
-  const box=document.getElementById('heroArt');
-
-  box.innerHTML=ADMIN_SETTINGS.heroImage
-    ? `<img src="${ADMIN_SETTINGS.heroImage}" alt="Featured products">`
-    : `<span class="fallback">📱 💻 🛍️ 🎧</span>`;
-}
-
-let currentSlide=0;
-let autoSlideTimer=null;
-let scrollTimer=null;
-
-function getSlides(){
-  return [...document.querySelectorAll('#offerSlider .slide')];
-}
-
-function updateDots(index){
-  document.querySelectorAll('#sliderDots .dot').forEach((dot,i)=>{
-    dot.classList.toggle('active',i===index);
-  });
-}
-
-function goToSlide(index){
-  const slides=getSlides();
-  if(!slides.length) return;
-
-  currentSlide=(index+slides.length)%slides.length;
-
-  slides[currentSlide].scrollIntoView({
-    behavior:'smooth',
-    block:'nearest',
-    inline:'start'
-  });
-
-  updateDots(currentSlide);
-}
-
-function stopAutoSlider(){
-  if(autoSlideTimer){
-    clearInterval(autoSlideTimer);
-    autoSlideTimer=null;
-  }
-}
-
-function startAutoSlider(){
-  stopAutoSlider();
-
-  if(getSlides().length<2) return;
-
-  autoSlideTimer=setInterval(()=>{
-    goToSlide(currentSlide+1);
-  },1000);
-}
-
-function renderOffers(){
-  const slider=document.getElementById('offerSlider');
-  const dots=document.getElementById('sliderDots');
-
-  slider.innerHTML='';
-  dots.innerHTML='';
-
-  ADMIN_SETTINGS.offers.forEach((o,i)=>{
-    const a=document.createElement('a');
-
-    a.className='slide';
-    a.href=whatsappUrl();
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-
-    if(o.color==='yellow'){
-      a.style.background='linear-gradient(120deg,#efb900,#ffdf00 45%,#ff8a00)';
-      a.style.color='#171717';
-    }
-
-    if(o.color==='blue'){
-      a.style.background='linear-gradient(120deg,#14214d,#3654ad,#8736bd)';
-    }
-
-    a.innerHTML=`
-      <div class="slide-copy">
-        <span class="tag">${o.tag}</span>
-        <h2>${o.title}</h2>
-        <small>${o.subtitle}</small>
-      </div>
-      <div class="slide-art">
-        ${imageOrFallback(o.image,o.fallback)}
-      </div>
-    `;
-
-    slider.appendChild(a);
-
-    const d=document.createElement('button');
-    d.className='dot'+(i===0?' active':'');
-    d.type='button';
-    d.setAttribute('aria-label',`Slide ${i+1}`);
-
-    d.addEventListener('click',()=>{
-      goToSlide(i);
-      startAutoSlider();
-    });
-
-    dots.appendChild(d);
-  });
-}
-
-function renderProducts(){
-  const grid=document.getElementById('productsGrid');
-  grid.innerHTML='';
-
-  ADMIN_SETTINGS.products.forEach(p=>{
-    const a=document.createElement('a');
-
-    a.className='product';
-    a.href=whatsappUrl();
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-
-    a.innerHTML=`
-      <strong>${p.name}</strong>
-      <small>${p.subtitle}</small>
-      <span class="product-img">
-        ${imageOrFallback(p.image,p.fallback)}
-      </span>
-    `;
-
-    grid.appendChild(a);
-  });
-}
-
-/* INITIALIZE WEBSITE */
-renderHero();
-renderOffers();
-renderProducts();
-bindWhatsApp();
-
-/* MENU BUTTON */
-document.querySelector('.menu').addEventListener('click',()=>{
-  window.open(whatsappUrl(),'_blank','noopener,noreferrer');
-});
-
-/* HERO CLICK */
-document.getElementById('mainPoster').addEventListener('click',e=>{
-  if(!e.target.closest('a')){
-    window.open(whatsappUrl(),'_blank','noopener,noreferrer');
-  }
-});
-
-/* SLIDER AUTO PLAY */
-const slider=document.getElementById('offerSlider');
-
-slider.addEventListener('scroll',()=>{
-  clearTimeout(scrollTimer);
-
-  scrollTimer=setTimeout(()=>{
-    const slides=getSlides();
-
-    if(!slides.length) return;
-
-    let nearest=0;
-    let minDistance=Infinity;
-
-    slides.forEach((slide,i)=>{
-      const distance=Math.abs(slide.offsetLeft-slider.scrollLeft);
-
-      if(distance<minDistance){
-        minDistance=distance;
-        nearest=i;
-      }
-    });
-
-    currentSlide=nearest;
-    updateDots(currentSlide);
-  },100);
-},{passive:true});
-
-/* PAUSE ON HOVER OR TOUCH */
-slider.addEventListener('mouseenter',stopAutoSlider);
-slider.addEventListener('mouseleave',startAutoSlider);
-slider.addEventListener('touchstart',stopAutoSlider,{passive:true});
-slider.addEventListener('touchend',startAutoSlider,{passive:true});
-
-/* PAUSE WHEN TAB IS HIDDEN */
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){
-    stopAutoSlider();
-  }else{
-    startAutoSlider();
-  }
-});
-
-startAutoSlider();
-</script>
-</body>
+whatsappNumber: "+966582933054",
+whatsappMessage: "Hello, I want to know more about Noon Instalment offers.",
+  
+  whatsappIconImage: "images/whatsapp-icon.svg",  
+  heroImage: "images/hero-products.png",  
+  
+  offers: [  
+    {  
+      tag:"SPECIAL OFFER",  
+      title:"Smartphones on Instalment",  
+      subtitle:"Latest Models",  
+      image:"images/offer-smartphones.png",  
+      fallback:"📱",  
+      color:"purple"  
+    },  
+    {  
+      tag:"HOT DEAL",  
+      title:"Laptops Made Easier",  
+      subtitle:"Explore Offers",  
+      image:"images/offer-laptops.png",  
+      fallback:"💻",  
+      color:"yellow"  
+    },  
+    {  
+      tag:"JEWELLERY OFFER",  
+      title:"Jewellery on Instalment",  
+      subtitle:"Explore Collection",  
+      image:"images/offer-jewellery.png",  
+      fallback:"💎",  
+      color:"blue"  
+    }  
+  ],  
+  
+  products: [  
+    {  
+      name:"Smartphones",  
+      subtitle:"Latest Models",  
+      image:"images/product-smartphones.svg",  
+      fallback:"📱"  
+    },  
+    {  
+      name:"Laptops",  
+      subtitle:"Top Brands",  
+      image:"images/product-laptops.svg",  
+      fallback:"💻"  
+    },  
+    {  
+      name:"Jewellery",  
+      subtitle:"Elegant Collection",  
+      image:"images/product-jewellery.svg",  
+      fallback:"💎"  
+    },  
+    {  
+      name:"Accessories",  
+      subtitle:"Headphones, Watches & More",  
+      image:"images/product-accessories.svg",  
+      fallback:"🎧"  
+    }  
+  ]  
+};  
+  
+function whatsappUrl(){  
+  const n = String(ADMIN_SETTINGS.whatsappNumber).replace(/\D/g,"");  
+  return `https://wa.me/${n}?text=${encodeURIComponent(ADMIN_SETTINGS.whatsappMessage)}`;  
+}  
+  
+function imageOrFallback(src, fallback, cls){  
+  return src  
+    ? `<img class="${cls||''}" src="${src}" alt="" loading="lazy">`  
+    : `<span class="fallback">${fallback||"✨"}</span>`;  
+}  
+  
+function whatsappIconHTML(){  
+  if(ADMIN_SETTINGS.whatsappIconImage){  
+    return `<img src="${ADMIN_SETTINGS.whatsappIconImage}" alt="WhatsApp">`;  
+  }  
+  
+  return `<svg viewBox="0 0 32 32" role="img" aria-label="WhatsApp">  
+  <path fill="#20c65a" d="M16 2.2A13.5 13.5 0 0 0 4.4 22.6L2.7 29l6.6-1.7A13.5 13.5 0 1 0 16 2.2Z"/>  
+  <path fill="#fff" d="M16 4.5a11.2 11.2 0 0 0-9.6 17l.3.5-1 3.7 3.8-1 .5.3A11.2 11.2 0 1 0 16 4.5Zm6.2 16.1c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2-.8-3.5-1.5-5.8-5.1-6-5.3-.2-.2-1.4-1.8-1.4-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.6.7c-.2.2-.4.4-.2.8.2.4.9 1.5 1.9 2.4 1.3 1.2 2.4 1.6 2.8 1.8.4.2.6.2.8-.1l1.1-1.3c.3-.4.5-.3.9-.2l2.2 1.1c.4.2.6.3.7.5.1.2.1.9-.2 1.7Z"/>  
+  </svg>`;  
+}  
+  
+function bindWhatsApp(){  
+  document.querySelectorAll('[data-wa]').forEach(a=>{  
+    a.href=whatsappUrl();  
+    a.target='_blank';  
+    a.rel='noopener noreferrer';  
+  
+    const icon=a.querySelector('.wa-icon');  
+    if(icon) icon.innerHTML=whatsappIconHTML();  
+  });  
+}  
+  
+function renderHero(){  
+  const box=document.getElementById('heroArt');  
+  
+  box.innerHTML=ADMIN_SETTINGS.heroImage  
+    ? `<img src="${ADMIN_SETTINGS.heroImage}" alt="Featured products">`  
+    : `<span class="fallback">📱 💻 🛍️ 🎧</span>`;  
+}  
+  
+let currentSlide=0;  
+let autoSlideTimer=null;  
+let scrollTimer=null;  
+  
+function getSlides(){  
+  return [...document.querySelectorAll('#offerSlider .slide')];  
+}  
+  
+function updateDots(index){  
+  document.querySelectorAll('#sliderDots .dot').forEach((dot,i)=>{  
+    dot.classList.toggle('active',i===index);  
+  });  
+}  
+  
+function goToSlide(index){  
+  const slides=getSlides();  
+  if(!slides.length) return;  
+  
+  currentSlide=(index+slides.length)%slides.length;  
+  
+  slides[currentSlide].scrollIntoView({  
+    behavior:'smooth',  
+    block:'nearest',  
+    inline:'start'  
+  });  
+  
+  updateDots(currentSlide);  
+}  
+  
+function stopAutoSlider(){  
+  if(autoSlideTimer){  
+    clearInterval(autoSlideTimer);  
+    autoSlideTimer=null;  
+  }  
+}  
+  
+function startAutoSlider(){  
+  stopAutoSlider();  
+  
+  if(getSlides().length<2) return;  
+  
+  autoSlideTimer=setInterval(()=>{  
+    goToSlide(currentSlide+1);  
+  },1000);  
+}  
+  
+function renderOffers(){  
+  const slider=document.getElementById('offerSlider');  
+  const dots=document.getElementById('sliderDots');  
+  
+  slider.innerHTML='';  
+  dots.innerHTML='';  
+  
+  ADMIN_SETTINGS.offers.forEach((o,i)=>{  
+    const a=document.createElement('a');  
+  
+    a.className='slide';  
+    a.href=whatsappUrl();  
+    a.target='_blank';  
+    a.rel='noopener noreferrer';  
+  
+    if(o.color==='yellow'){  
+      a.style.background='linear-gradient(120deg,#efb900,#ffdf00 45%,#ff8a00)';  
+      a.style.color='#171717';  
+    }  
+  
+    if(o.color==='blue'){  
+      a.style.background='linear-gradient(120deg,#14214d,#3654ad,#8736bd)';  
+    }  
+  
+    a.innerHTML=`  
+      <div class="slide-copy">  
+        <span class="tag">${o.tag}</span>  
+        <h2>${o.title}</h2>  
+        <small>${o.subtitle}</small>  
+      </div>  
+      <div class="slide-art">  
+        ${imageOrFallback(o.image,o.fallback)}  
+      </div>  
+    `;  
+  
+    slider.appendChild(a);  
+  
+    const d=document.createElement('button');  
+    d.className='dot'+(i===0?' active':'');  
+    d.type='button';  
+    d.setAttribute('aria-label',`Slide ${i+1}`);  
+  
+    d.addEventListener('click',()=>{  
+      goToSlide(i);  
+      startAutoSlider();  
+    });  
+  
+    dots.appendChild(d);  
+  });  
+}  
+  
+function renderProducts(){  
+  const grid=document.getElementById('productsGrid');  
+  grid.innerHTML='';  
+  
+  ADMIN_SETTINGS.products.forEach(p=>{  
+    const a=document.createElement('a');  
+  
+    a.className='product';  
+    a.href=whatsappUrl();  
+    a.target='_blank';  
+    a.rel='noopener noreferrer';  
+  
+    a.innerHTML=`  
+      <strong>${p.name}</strong>  
+      <small>${p.subtitle}</small>  
+      <span class="product-img">  
+        ${imageOrFallback(p.image,p.fallback)}  
+      </span>  
+    `;  
+  
+    grid.appendChild(a);  
+  });  
+}  
+  
+/* INITIALIZE WEBSITE */  
+renderHero();  
+renderOffers();  
+renderProducts();  
+bindWhatsApp();  
+  
+/* MENU BUTTON */  
+document.querySelector('.menu').addEventListener('click',()=>{  
+  window.open(whatsappUrl(),'_blank','noopener,noreferrer');  
+});  
+  
+/* HERO CLICK */  
+document.getElementById('mainPoster').addEventListener('click',e=>{  
+  if(!e.target.closest('a')){  
+    window.open(whatsappUrl(),'_blank','noopener,noreferrer');  
+  }  
+});  
+  
+/* SLIDER AUTO PLAY */  
+const slider=document.getElementById('offerSlider');  
+  
+slider.addEventListener('scroll',()=>{  
+  clearTimeout(scrollTimer);  
+  
+  scrollTimer=setTimeout(()=>{  
+    const slides=getSlides();  
+  
+    if(!slides.length) return;  
+  
+    let nearest=0;  
+    let minDistance=Infinity;  
+  
+    slides.forEach((slide,i)=>{  
+      const distance=Math.abs(slide.offsetLeft-slider.scrollLeft);  
+  
+      if(distance<minDistance){  
+        minDistance=distance;  
+        nearest=i;  
+      }  
+    });  
+  
+    currentSlide=nearest;  
+    updateDots(currentSlide);  
+  },100);  
+},{passive:true});  
+  
+/* PAUSE ON HOVER OR TOUCH */  
+slider.addEventListener('mouseenter',stopAutoSlider);  
+slider.addEventListener('mouseleave',startAutoSlider);  
+slider.addEventListener('touchstart',stopAutoSlider,{passive:true});  
+slider.addEventListener('touchend',startAutoSlider,{passive:true});  
+  
+/* PAUSE WHEN TAB IS HIDDEN */  
+document.addEventListener('visibilitychange',()=>{  
+  if(document.hidden){  
+    stopAutoSlider();  
+  }else{  
+    startAutoSlider();  
+  }  
+});  
+  
+startAutoSlider();  
+</script>  </body>  
 </html>
