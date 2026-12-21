@@ -9,7 +9,6 @@
 <title>NOON INSTALMENT | Shop on Instalments</title>
 <meta name="description" content="Shop Smartphones, Laptops, Jewellery and Accessories with Noon Instalment. Explore our latest products, special offers and instalment deals.">
 
-
 <!-- SOCIAL MEDIA LINK PREVIEW -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOON INSTALMENT">
@@ -29,7 +28,6 @@
 <meta name="twitter:title" content="NOON INSTALMENT | Shop on Instalments">
 <meta name="twitter:description" content="Explore Smartphones, Laptops, Jewellery and Accessories. Discover amazing instalment products and offers.">
 <meta name="twitter:image" content="https://noon-instalment.vercel.app/images/og-noon-instalment.png">
-
 
 <style>
 :root{--yellow:#ffdf00;--ink:#101010;--green:#079b35;--purple:#42106c}
@@ -220,13 +218,11 @@ body{margin:0;background:#f2f2f2;color:var(--ink);font-family:Arial,Helvetica,sa
 
 <script>
 /* ================= ADMIN SETTINGS =================
-   WhatsApp number aur tamam images sirf isi section se update karein.
-   Number international format mein digits only.
+   WhatsApp link aur tamam images sirf isi section se update karein.
 ==================================================== */
 
 const ADMIN_SETTINGS = {
   whatsappLink: "https://wa.me/966582933054",
-};
 
   whatsappIconImage: "images/whatsapp-icon.svg",
   heroImage: "images/hero-products.png",
@@ -286,9 +282,9 @@ const ADMIN_SETTINGS = {
   ]
 };
 
+/* WHATSAPP LINK - NO PRE-FILLED MESSAGE */
 function whatsappUrl(){
-  const n = String(ADMIN_SETTINGS.whatsappNumber).replace(/\D/g,"");
-  return `https://wa.me/${n}?text=${encodeURIComponent(ADMIN_SETTINGS.whatsappMessage)}`;
+  return ADMIN_SETTINGS.whatsappLink;
 }
 
 function imageOrFallback(src, fallback, cls){
